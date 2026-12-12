@@ -24,6 +24,12 @@ if ! ./generate.sh; then
     exit 1
 fi
 
+# Don't commit stubs that PHP can't parse
+echo "Checking PHP syntax ..."
+if ! php -l facetwp-stubs.php; then
+    echo "facetwp-stubs.php has a PHP syntax error: not committing or tagging ${VERSION}." >&2
+    exit 1
+fi
 
 # # Tag version
 git commit facetwp-stubs.php -m "Generate stubs for FacetWP ${VERSION}"
