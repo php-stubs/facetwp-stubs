@@ -362,9 +362,10 @@ final class FacetWP_Helper
     }
     /**
      * Get an array of all facets
+     * @param string $include 'all' or '', all returns missing facets also
      * @return array
      */
-    function get_facets()
+    function get_facets($include = '')
     {
     }
     /**
@@ -377,9 +378,10 @@ final class FacetWP_Helper
     /**
      * Get all properties for a single facet
      * @param string $facet_name
+     * @param string $include 'all' or '', all searches for missing facets also
      * @return mixed An array of facet info, or false
      */
-    function get_facet_by_name($facet_name)
+    function get_facet_by_name($facet_name, $include = '')
     {
     }
     /**
@@ -450,6 +452,18 @@ final class FacetWP_Helper
     {
     }
     /**
+     * Explode input if string, return or discard input if input is array
+     * 
+     * @param string $separator - boundary string for explode
+     * @param mixed $input - should be a string but could be an array
+     * @param bool $keep - whether to discard the input if its an array
+     * @return array
+     * @since 4.5.0
+     */
+    function explode($separator, $input, $keep = \false)
+    {
+    }
+    /**
      * Does an active facet with the specified setting exist?
      * @return boolean
      * @since 1.4.0
@@ -475,10 +489,10 @@ final class FacetWP_Helper
     }
     /**
      * Properly format numbers, taking separators into account
-     * @return number
+     * @return string
      * @since 2.7.5
      */
-    function format_number($num)
+    function format_number($num, $sep_decimal = '', $sep_thousands = '')
     {
     }
     /**
@@ -529,6 +543,13 @@ final class FacetWP_Helper
      * @since 3.5.3
      */
     function get_license_meta($key = 'status')
+    {
+    }
+    /**
+     * Get post type blacklist
+     * @since 4.5.0
+     */
+    function get_post_types_blacklist()
     {
     }
 }
@@ -652,7 +673,7 @@ class FacetWP_Indexer
     }
     /**
      * Save a facet value to DB
-     * This can be trigged by "facetwp_index_row" to handle multiple values
+     * This can be triggered by "facetwp_index_row" to handle multiple values
      * @since 1.2.5
      */
     function insert($params)
@@ -693,6 +714,16 @@ class FacetWP_Indexer
      * @since 3.5.6
      */
     function load_value_modifiers($facets)
+    {
+    }
+    /**
+     * Check for facetwp_indexing_cancelled in options and
+     * run cancel and cleanup for indexing
+     * @param bool $abort
+     * @return bool
+     * @since 4.x
+     */
+    function cancel_indexing($abort = \false)
     {
     }
 }
@@ -888,6 +919,13 @@ class FacetWP_Renderer
      * @since 3.5.7
      */
     function get_hooks_used()
+    {
+    }
+    /**
+     * Determine if we are on a WP archive template (for Debug Mode)
+     * @since 4.5.0
+     */
+    function is_archive()
     {
     }
 }
@@ -2178,7 +2216,7 @@ class FacetWP_Integration_WooCommerce
     }
     /**
      * Prevent WooCommerce breadcrumb from showing "Page X" on page 1 and higher when there are facet selections or pre-selected facets
-     * @since 4.3.6
+     * @since 4.4
      */
     function prevent_wc_breadcrumb_paged($crumbs, $breadcrumb)
     {
@@ -2191,12 +2229,12 @@ class FacetWP_Integration_WP_CLI
 {
     /**
      * Index facet data.
-     * 
+     *
      * ## OPTIONS
-     * 
+     *
      * [--ids=<ids>]
      * : Index specific post IDs (comma-separated).
-     * 
+     *
      * [--facets=<facets>]
      * : Index specific facet names (comma-separated).
      */
@@ -2205,12 +2243,12 @@ class FacetWP_Integration_WP_CLI
     }
     /**
      * Purge facet data.
-     * 
+     *
      * ## OPTIONS
-     * 
+     *
      * [--ids=<ids>]
      * : Purge specific post IDs (comma-separated).
-     * 
+     *
      * [--facets=<facets>]
      * : Purge specific facet names (comma-separated).
      */
