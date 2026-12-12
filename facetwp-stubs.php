@@ -2282,7 +2282,7 @@ function facetwp_get_distance($post_id = \false)
  * 
  * @since 1.7.5
  */
-function facetwp_display()
+function facetwp_display(...$args)
 {
 }
 /**

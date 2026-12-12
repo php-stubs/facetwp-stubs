@@ -10,6 +10,10 @@ like [PHPStan](https://github.com/phpstan/phpstan).
 
 The stubs are generated from source code manually placed in `source/facetwp` 
 using [php-stubs/generator](https://github.com/php-stubs/generator).
+`generate.sh` passes `visitor.php` to the generator: functions and methods that read
+their arguments with `func_get_args()`, `func_get_arg()` or `func_num_args()`,
+such as `facetwp_display()`, get a variadic parameter (`...$args`) in their stub.
+Without it, their stubs would accept no arguments.
 
 The changelog can be found in [FacetWP's Help Center](https://facetwp.com/help-center/changelog/).
 
