@@ -19,7 +19,11 @@ fi
 
 # Generate stubs
 echo "Generating stubs ..."
-./generate.sh
+if ! ./generate.sh; then
+    echo "Generating stubs failed: not committing or tagging ${VERSION}." >&2
+    exit 1
+fi
+
 
 # # Tag version
 git commit facetwp-stubs.php -m "Generate stubs for FacetWP ${VERSION}"
