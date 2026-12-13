@@ -8,7 +8,7 @@ core functions, classes and interfaces.
 These stubs can help plugin and theme developers leverage static analysis tools
 like [PHPStan](https://github.com/phpstan/phpstan).
 
-The stubs are generated from source code manually placed in `source/facetwp` 
+The stubs are generated from source code manually placed in `source/facetwp`
 using [php-stubs/generator](https://github.com/php-stubs/generator).
 `generate.sh` passes `visitor.php` to the generator: functions and methods that read
 their arguments with `func_get_args()`, `func_get_arg()` or `func_num_args()`,
