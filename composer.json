@@ -21,5 +21,13 @@
         "symfony/polyfill-php73": "Symfony polyfill backporting some PHP 7.3+ features to lower PHP versions",
         "szepeviktor/phpstan-wordpress": "WordPress extensions for PHPStan"
     },
-    "minimum-stability": "stable"
+    "minimum-stability": "stable",
+    "scripts": {
+        "lint": "php -l facetwp-stubs.php",
+        "test": "php -r \"require 'vendor/php-stubs/wordpress-stubs/wordpress-stubs.php'; require 'facetwp-stubs.php';\""
+    },
+    "scripts-descriptions": {
+        "lint": "Check facetwp-stubs.php for PHP syntax errors.",
+        "test": "Load facetwp-stubs.php together with wordpress-stubs."
+    }
 }
